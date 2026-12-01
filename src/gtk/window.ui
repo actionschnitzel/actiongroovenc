@@ -384,6 +384,10 @@
         <attribute name="action">app.upload</attribute>
       </item>
       <item>
+        <attribute name="label" translatable="yes">_Equalizer</attribute>
+        <attribute name="action">app.equalizer</attribute>
+      </item>
+      <item>
         <attribute name="label" translatable="yes">_Preferences</attribute>
         <attribute name="action">app.preferences</attribute>
       </item>

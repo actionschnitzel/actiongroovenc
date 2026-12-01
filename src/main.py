@@ -24,6 +24,7 @@ import gi
 from .client import NextcloudMusicClient
 from .play_stats_dialog import PlayStatsDialog
 from .upload_dialog import UploadDialog
+from .equalizer_dialog import EqualizerDialog
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
@@ -50,6 +51,7 @@ class NextcloudmusicApplication(Adw.Application):
         self.create_action("preferences", self.on_preferences_action, ["<primary>p"])
         self.create_action("wrapped", self.on_wrapped_action)
         self.create_action("upload", self.on_upload_action, ["<primary>u"])
+        self.create_action("equalizer", self.on_equalizer_action)
         # DE (2026-11-15): Register before window creation so the shortcuts window resolves it.
         self.set_accels_for_action("win.refresh", ["<Primary>r"])
         self.cookie = 0
@@ -117,6 +119,9 @@ class NextcloudmusicApplication(Adw.Application):
             dialog.present(self._window)
             return
         UploadDialog(self._client).present(self._window)
+
+    def on_equalizer_action(self, widget, _parameter):
+        EqualizerDialog().present(self._window)
 
     def register_window_actions(self, win):
         """Expose window and sub-widget callbacks as app actions for menus and shortcuts."""

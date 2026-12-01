@@ -29,6 +29,7 @@ configure_file(
 actiongroovenc_sources = [
   '__init__.py',
   'albumtile.py',
+  'audio_player.py',
   'client.py',
   'controls.py',
   'main.py',
@@ -41,6 +42,7 @@ actiongroovenc_sources = [
   'settings.py',
   'upload.py',
   'widgets/album_header.py',
+  'widgets/equalizer_dialog.py',
   'widgets/nextcloud_login_dialog.py',
   'widgets/play_stats_dialog.py',
   'widgets/playlist_header.py',

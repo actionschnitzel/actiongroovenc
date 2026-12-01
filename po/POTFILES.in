@@ -22,4 +22,5 @@ src/widgets/album_header.py
 src/widgets/nextcloud_login_dialog.py
 src/widgets/play_stats_dialog.py
 src/widgets/playlist_header.py
+src/widgets/equalizer_dialog.py
 src/widgets/upload_dialog.py

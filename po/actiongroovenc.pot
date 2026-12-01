@@ -833,3 +833,47 @@ msgstr ""
 #: src/widgets/upload_dialog.py:147
 msgid "Upload failed unexpectedly. See the application log for details."
 msgstr ""
+
+#: src/widgets/equalizer_dialog.py
+msgid "_Equalizer"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py
+msgid "Equalizer"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py
+msgid "The GStreamer equalizer plugin is not installed."
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py
+msgid "Flat"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py
+msgid "Bass boost"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py
+msgid "Treble boost"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py
+msgid "Rock"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py
+msgid "Pop"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py
+msgid "Vocal"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py
+msgid "Preset"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py
+msgid "Reset"
+msgstr ""

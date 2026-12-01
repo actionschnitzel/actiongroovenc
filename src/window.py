@@ -29,6 +29,7 @@ from gi.repository import Gio, GObject
 from .albumtile import AlbumTile
 from .queueitem import QueueItem
 from .controls import Controls
+from .audio_player import AudioPlayer
 from .artist import ArtistItem
 from .album_header import AlbumHeader
 from .albumlistitem import AlbumListItem
@@ -133,7 +134,7 @@ class NextcloudmusicWindow(Adw.ApplicationWindow):
         self._settings = Gio.Settings.new("io.github.actionschnitzel.actiongroovenc")
         self._queue = Gio.ListStore()
         self._songs = Gtk.ListStore(str, str, str, QueueItem)
-        self._media = Gtk.MediaFile.new()
+        self._media = AudioPlayer()
         self._artists = Gio.ListStore()
         self._selected_artist_content = Gio.ListStore()
         self._artist_albums = Gio.ListStore()
@@ -760,8 +761,8 @@ class NextcloudmusicWindow(Adw.ApplicationWindow):
         # I can't seem to reuse the same object, so make another
         # and then connect the damn signals again
         if self._media:
-            self._media.set_playing(False)
-        self._media = Gtk.MediaFile.new_for_filename(song_file)
+            self._media.stop()
+        self._media = AudioPlayer.new_for_filename(song_file)
         self._media.play()
         # Playing music, don't suspend
         self.application.prevent_suspend()

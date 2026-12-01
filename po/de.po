@@ -878,5 +878,49 @@ msgstr ""
 "Der Upload ist unerwartet fehlgeschlagen. Details stehen im "
 "Anwendungsprotokoll."
 
+#: src/widgets/equalizer_dialog.py
+msgid "_Equalizer"
+msgstr "_Equalizer"
+
+#: src/widgets/equalizer_dialog.py
+msgid "Equalizer"
+msgstr "Equalizer"
+
+#: src/widgets/equalizer_dialog.py
+msgid "The GStreamer equalizer plugin is not installed."
+msgstr "Das GStreamer-Equalizer-Plugin ist nicht installiert."
+
+#: src/widgets/equalizer_dialog.py
+msgid "Flat"
+msgstr "Neutral"
+
+#: src/widgets/equalizer_dialog.py
+msgid "Bass boost"
+msgstr "Bassverstärkung"
+
+#: src/widgets/equalizer_dialog.py
+msgid "Treble boost"
+msgstr "Höhenverstärkung"
+
+#: src/widgets/equalizer_dialog.py
+msgid "Rock"
+msgstr "Rock"
+
+#: src/widgets/equalizer_dialog.py
+msgid "Pop"
+msgstr "Pop"
+
+#: src/widgets/equalizer_dialog.py
+msgid "Vocal"
+msgstr "Gesang"
+
+#: src/widgets/equalizer_dialog.py
+msgid "Preset"
+msgstr "Voreinstellung"
+
+#: src/widgets/equalizer_dialog.py
+msgid "Reset"
+msgstr "Zurücksetzen"
+
 #~ msgid "Search artists"
 #~ msgstr "Künstler durchsuchen"
