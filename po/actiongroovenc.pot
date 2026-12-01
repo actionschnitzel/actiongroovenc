@@ -328,6 +328,22 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
+#: src/widgets/queue_page.py:216
+msgid "Could not save playlist"
+msgstr ""
+
+#: src/client.py:494
+msgid "Nextcloud returned HTTP %(status)s while checking playlists"
+msgstr ""
+
+#: src/client.py:516
+msgid "Nextcloud returned HTTP %(status)s while creating the playlist"
+msgstr ""
+
+#: src/client.py:522
+msgid "Nextcloud returned an invalid response while creating the playlist"
+msgstr ""
+
 #: src/gtk/playlistheader.ui:106 src/gtk/playlistheader.ui:112
 msgid "Delete playlist"
 msgstr ""
@@ -344,7 +360,11 @@ msgstr ""
 msgid "Name of Playlist"
 msgstr ""
 
-#: src/gtk/queuepage.ui:46
+#: src/gtk/queuepage.ui:45
+msgid "Save"
+msgstr ""
+
+#: src/gtk/queuepage.ui:56
 msgid "Cancel save as playlist"
 msgstr ""
 

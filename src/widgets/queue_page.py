@@ -24,7 +24,8 @@ from typing import Optional
 import logging
 
 
-from gi.repository import GObject, Gtk, Gdk
+from gi.repository import GObject, Gtk, Gdk, GLib
+from gettext import gettext as _
 from .song_row import SongRow
 from .queueitem import QueueItem
 from .albumlistitem import AlbumListItem
@@ -43,6 +44,7 @@ class QueuePage(Gtk.Overlay):
 
     queueview = Gtk.Template.Child()
     _save_queue_as_playlist_button = Gtk.Template.Child()
+    _confirm_save_queue_as_playlist_button = Gtk.Template.Child()
     _clear_queue_button = Gtk.Template.Child()
     _queue_name_entry = Gtk.Template.Child()
     _hide_playlist_save = Gtk.Template.Child()
@@ -56,9 +58,13 @@ class QueuePage(Gtk.Overlay):
         self.window = None
         self._save_queue_as_playlist_button.set_sensitive(False)
         self._save_queue_as_playlist_button.connect("clicked", self.save_queue_button_clicked)
+        self._confirm_save_queue_as_playlist_button.connect(
+            "clicked", self.confirm_save_queue_button_clicked
+        )
         self._clear_queue_button.set_sensitive(False)
         self._clear_queue_button.connect("clicked", self._clear_queue_clicked)
         self._hide_playlist_save.connect("clicked", self._hide_playlist_save_clicked)
+        self._queue_name_entry.connect("activate", self.confirm_save_queue_button_clicked)
         self._rows = set()
         provider = Gtk.CssProvider()
         provider.load_from_string(_QUEUE_CSS)
@@ -181,16 +187,19 @@ class QueuePage(Gtk.Overlay):
         self._hide_playlist_save.set_visible(False)
         self._queue_name_entry.set_visible(False)
         self._queue_name_entry.set_text("")
+        self._confirm_save_queue_as_playlist_button.set_visible(False)
+        self._save_queue_as_playlist_button.set_visible(True)
+        self._clear_queue_button.set_visible(True)
 
     def save_queue_button_clicked(self, event):
-        # First time, show the text field
-        if not self._queue_name_entry.is_visible():
-            self._hide_playlist_save.set_visible(True)
-            self._queue_name_entry.set_visible(True)
-            self._queue_name_entry.grab_focus()
-            return
+        self._save_queue_as_playlist_button.set_visible(False)
+        self._clear_queue_button.set_visible(False)
+        self._hide_playlist_save.set_visible(True)
+        self._queue_name_entry.set_visible(True)
+        self._confirm_save_queue_as_playlist_button.set_visible(True)
+        self._queue_name_entry.grab_focus()
 
-        # Second time, take the text field value
+    def confirm_save_queue_button_clicked(self, event, *args):
         playlist_name = self._queue_name_entry.get_text()
         logging.info(f"Asked to save to a playlist named {playlist_name}")
         # No need to check for existing playlist, this always creates a new one
@@ -200,7 +209,18 @@ class QueuePage(Gtk.Overlay):
     def _clear_queue_clicked(self, event):
         self._queue.remove_all()
 
-    def call_update_playlist(self, one, two, three):
+    def call_update_playlist(self, source_object, result, user_data):
+        try:
+            result.propagate_boolean()
+        except GLib.Error:
+            logging.error(f"Could not save playlist: {self._client.last_error}")
+            dialog = Gtk.AlertDialog()
+            dialog.set_message(_("Could not save playlist"))
+            dialog.set_detail(self._client.last_error)
+            dialog.set_buttons([_("Close")])
+            dialog.set_default_button(0)
+            dialog.show(self.window)
+
         self._client.playlist_async(None)
 
     def queue_items_changed(self, position, removed, added, user_data):

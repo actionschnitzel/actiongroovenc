@@ -27,7 +27,7 @@ import json
 import os
 import threading
 from gettext import gettext as _
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 from requests.auth import HTTPBasicAuth
 from gi.repository import GObject, Gio, GLib, Gtk, Gdk, Secret
 from .albumlistitem import AlbumListItem
@@ -149,7 +149,31 @@ class NextcloudMusicClient(GObject.Object):
         return requests.get(f"{self.__base_url()}/collection", headers=self.cookie_headers, auth=self.__auth(), timeout=5)
 
     def _playlists(self):
-        return requests.get(f"{self.__base_url()}/playlists", headers=self.cookie_headers, auth=self.__auth(), timeout=5)
+        response = requests.get(
+            f"{self.__base_url()}/playlists",
+            headers=self.cookie_headers,
+            auth=self.__auth(),
+            timeout=5,
+        )
+        for redirect in response.history:
+            logging.info(
+                "Playlist list redirected with HTTP %s to %s",
+                redirect.status_code,
+                self._safe_redirect_target(redirect),
+            )
+        return response
+
+    @staticmethod
+    def _safe_redirect_target(response):
+        location = response.headers.get("Location")
+        if not location:
+            return "(no Location header)"
+        target = urlparse(location)
+        source = urlparse(response.url)
+        scheme = target.scheme or source.scheme
+        netloc = target.netloc or source.netloc
+        query_keys = ", ".join(sorted(parse_qs(target.query).keys())) or "none"
+        return f"{scheme}://{netloc}{target.path} (query keys: {query_keys})"
 
     def album_details(self, album_list_item):
         if not self.collection:
@@ -434,7 +458,7 @@ class NextcloudMusicClient(GObject.Object):
             task.return_error(GLib.Error(str(e)))
 
     def create_new_playlist_async(self, playlist_name, songs, callback):
-        logging.debug("Starting multistage playlist creation calls")
+        logging.debug("Starting playlist creation request")
         self.playlist_save_buffer = []
         self.playlist_save_buffer.append({"songs": songs, "name": playlist_name})
         task = Gio.Task.new(self, None, callback, None)
@@ -443,33 +467,74 @@ class NextcloudMusicClient(GObject.Object):
         task.run_in_thread(self.create_new_playlist_sync)
 
     def create_new_playlist_sync(self, task, source_object, task_data, cancellable):
-        playlist_index = task.get_task_data()
-        playlist_buffer = self.playlist_save_buffer[playlist_index]
-        playlist_name = playlist_buffer["name"]
-        songs = playlist_buffer["songs"]
-        in_data = {"name": playlist_name}
-        response = requests.post(
-            f"{self.__base_url()}/playlists", auth=self.__auth(), json=in_data, headers=self.cookie_headers
-        )
-        if response.status_code != 200:
-            logging.error(f"Got {response.status_code} http status from POST at playlists api endpoint")
-            return
-        # Now need to add song
-        playlist_create_response = json.loads(response.text)
-        if "id" not in playlist_create_response:
-            logging.error("Unexpected response from /api/playlists POST")
-            return
-        new_playlist_id = playlist_create_response["id"]
-        track_ids = []
-        for song in songs:
-            logging.info(f"Adding song {song.title} and id {song.get_track_id()} to playlist")
-            track_ids.append(str(song.get_track_id()))
-        tracks_csv = ",".join(track_ids)
-        track_data = {"track": tracks_csv}
-        response = requests.post(
-            f"{self.__base_url()}/playlists/{new_playlist_id}/add", auth=self.__auth(), json=track_data, headers=self.cookie_headers
-        )
-        # TODO check output
+        try:
+            playlist_index = task.get_task_data()
+            playlist_buffer = self.playlist_save_buffer[playlist_index]
+            playlist_name = playlist_buffer["name"]
+            songs = playlist_buffer["songs"]
+            track_ids = []
+            for song in songs:
+                logging.info(f"Adding song {song.title} and id {song.get_track_id()} to playlist")
+                track_ids.append(str(song.get_track_id()))
+
+            endpoint = f"{self.__base_url()}/playlists"
+            auth = self.__auth()
+            with requests.Session() as session:
+                session.cookies.set(
+                    "nc_username", auth.username, domain=urlparse(endpoint).hostname, path="/"
+                )
+                session.cookies.set(
+                    "nc_token", auth.password, domain=urlparse(endpoint).hostname, path="/"
+                )
+                session_headers = self.AGENT_HEADERS
+                playlist_response = session.get(
+                    endpoint,
+                    auth=auth,
+                    headers=session_headers,
+                    timeout=15,
+                )
+                for redirect in playlist_response.history:
+                    logging.info(
+                        "Playlist save session initialized through HTTP %s redirect to %s",
+                        redirect.status_code,
+                        self._safe_redirect_target(redirect),
+                    )
+                if not 200 <= playlist_response.status_code < 300:
+                    raise requests.HTTPError(
+                        _("Nextcloud returned HTTP %(status)s while checking playlists")
+                        % {"status": playlist_response.status_code}
+                    )
+                playlist_response.json()
+
+                response = session.post(
+                    endpoint,
+                    auth=auth,
+                    headers=session_headers,
+                    json={"name": playlist_name, "trackIds": ",".join(track_ids)},
+                    timeout=15,
+                    allow_redirects=False,
+                )
+                if not 200 <= response.status_code < 300:
+                    if 300 <= response.status_code < 400:
+                        logging.error(
+                            "Playlist creation redirected with HTTP %s to %s",
+                            response.status_code,
+                            self._safe_redirect_target(response),
+                        )
+                    raise requests.HTTPError(
+                        _("Nextcloud returned HTTP %(status)s while creating the playlist")
+                        % {"status": response.status_code}
+                    )
+
+            playlist_create_response = response.json()
+            if not isinstance(playlist_create_response, dict) or "id" not in playlist_create_response:
+                raise ValueError(_("Nextcloud returned an invalid response while creating the playlist"))
+
+            task.return_boolean(True)
+        except (requests.exceptions.RequestException, ValueError, TypeError, KeyError) as error:
+            self.last_error = str(error)
+            logging.error(f"Failed to save playlist: {self.last_error}")
+            task.return_error(GLib.Error(self.last_error))
 
 
     def delete_playlist_async(self, playlist_id):
