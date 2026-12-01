@@ -67,17 +67,26 @@ class Controls(Gtk.Box):
     previous_handler_id = None
     song_ended_handler_id = None
     volume_handler_id = None
+    duration_handler_id = None
+    seekable_handler_id = None
 
     def __init__(self):
         super().__init__()
-        self.set_size_request(120, 50)
+        self.set_size_request(120, 80)
         self.volumescale.set_range(0, 100)
         self.volumescale.set_increments(5,10)
         self.volumescale.set_size_request(150, 30)
         self.volumescale.connect("value-changed", self.volume_changed)
         self.queue_item = None
         self.queue_pos = -1
-        self.duration_scale.set_size_request(150,1)
+        self.duration_scale.set_size_request(150, 1)
+        self.duration_scale.set_increments(1, 10)
+        self.duration_scale.set_digits(0)
+        self.duration_scale.connect("change-value", self.duration_value_changed)
+        self._duration_max = 0
+        self._seek_target = None
+        self._seek_timeout = None
+        self.timeout = None
         self.application = None
         # Now playing portrait/landscape logic
         self.shown = False
@@ -97,6 +106,10 @@ class Controls(Gtk.Box):
             self.previous_button.disconnect(self.previous_handler_id)
         if self._media and self.song_ended_handler_id:
             self._media.disconnect(self.song_ended_handler_id)
+        if self._media and self.duration_handler_id:
+            self._media.disconnect(self.duration_handler_id)
+        if self._media and self.seekable_handler_id:
+            self._media.disconnect(self.seekable_handler_id)
         if self.volume_handler_id:
             self.volumebutton.disconnect(self.volume_handler_id)
 
@@ -113,13 +126,19 @@ class Controls(Gtk.Box):
             "clicked", self.on_previous_button_pressed
         )
         self.song_ended_handler_id = media.connect("notify::ended", self.song_ended)
+        self.duration_handler_id = media.connect("notify::duration", self.media_duration_changed)
+        self.seekable_handler_id = media.connect("notify::seekable", self.media_duration_changed)
         self.volume_handler_id = self.volumebutton.connect("clicked", self.volume_clicked)
+
+        if self._seek_timeout:
+            GLib.source_remove(self._seek_timeout)
+            self._seek_timeout = None
+        self._seek_target = None
 
         self._media = media
         self._client = client
         self._queue = queue
         self._window = window
-        self.timeout = None
 
         self._update_play_pause_sensitivity()
         queue.connect("items-changed", lambda *_: self._update_play_pause_sensitivity())
@@ -290,34 +309,88 @@ class Controls(Gtk.Box):
         self.play_pause_button.set_icon_name("media-playback-pause-symbolic")
         # Duration
         if not self.timeout:
-            self.timeout = GLib.timeout_add(1000, self.update_duration, None)
+            self.timeout = GLib.timeout_add(250, self.update_duration, None)
         self.queue_item = queue_item
-        self.duration_scale.set_max_value(self.queue_item.duration)
         self.duration_scale.set_visible(True)
-        full_duration_string = QueueItem.duration_string_util(self.queue_item.duration  )
-        self.max_duration_label.set_text(full_duration_string)
+        self._duration_max = 0
+        self._update_duration_range()
 
     def update_duration(self, thing):
         # Get current timestamp in MICROseconds
         current_duration = self._media.get_timestamp()
-        current_duration_seconds = int(current_duration / 1000000)
-        time_string = QueueItem.duration_string_util(current_duration_seconds)
+        current_duration_seconds = max(0, current_duration / 1000000)
+        time_string = QueueItem.duration_string_util(int(current_duration_seconds))
 
         if self.queue_item:
             self.duration_label.set_text(time_string)
         else:
             self.duration_label.set_text("")
-        self.duration_scale.set_value(current_duration_seconds)
+        self._update_duration_range()
+        if self._seek_target is None:
+            self.duration_scale.set_value(current_duration_seconds)
 
         # At half way trigger a scrobble
-        if self.queue_item and not self.scrobbled and current_duration_seconds > self.queue_item.duration / 2.0:
-            logging.debug(f"Scrobble as over half way through song: {current_duration_seconds} / {self.queue_item.duration}")
+        scrobble_duration = self._duration_max or (self.queue_item.duration if self.queue_item else 0)
+        if self.queue_item and not self.scrobbled and current_duration_seconds > scrobble_duration / 2.0:
+            logging.debug(f"Scrobble as over half way through song: {current_duration_seconds} / {scrobble_duration}")
             self.scrobbled = True  # Don't trigger twice
             self._client.scrobble_async(self.queue_item.get_track_id(), self)
 
         return True
 
-    def song_ended(self, foo, bar):
+    def _update_duration_range(self):
+        if not self.queue_item or not self._media:
+            return
+
+        media_duration = self._media.get_duration()
+        duration_seconds = (
+            media_duration / 1000000
+            if media_duration > 0
+            else max(0, self.queue_item.duration)
+        )
+        if duration_seconds != self._duration_max:
+            self._duration_max = duration_seconds
+            self.duration_scale.set_range(0, duration_seconds)
+            self.max_duration_label.set_text(
+                QueueItem.duration_string_util(round(duration_seconds))
+            )
+
+        self.duration_scale.set_sensitive(
+            duration_seconds > 0 and self._media.is_seekable()
+        )
+
+    def duration_value_changed(self, scale, scroll_type, value):
+        if not self._media or not self._media.is_seekable():
+            return False
+        # Keep a margin before the end so seeking never ends the song
+        value = max(0, min(value, max(0, self._duration_max - 1)))
+        self._seek_target = value
+        scale.set_value(value)
+        # Debounce so dragging does not flood the pipeline with seeks
+        if self._seek_timeout:
+            GLib.source_remove(self._seek_timeout)
+        self._seek_timeout = GLib.timeout_add(150, self._perform_seek)
+        return True
+
+    def _perform_seek(self):
+        self._seek_timeout = None
+        target = self._seek_target
+        self._seek_target = None
+        if target is None or not self._media:
+            return False
+        was_playing = self._media.get_playing()
+        self._media.seek(round(target * 1000000))
+        if was_playing and not self._media.get_playing():
+            self._media.play()
+        return False
+
+    def media_duration_changed(self, media, _property):
+        if media is self._media:
+            self._update_duration_range()
+
+    def song_ended(self, media, _property):
+        if not media.get_ended():
+            return
         logging.info("Song ended")
         self.on_next_button_pressed(None)
 

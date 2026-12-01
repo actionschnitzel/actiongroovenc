@@ -17,6 +17,9 @@
       <object class="GtkActionBar" id="action_bar">
     <child type="start">
       <object class="GtkScrolledWindow" id="now_playing_box">
+        <property name="min-content-height">80</property>
+        <property name="hscrollbar-policy">external</property>
+        <property name="vscrollbar-policy">external</property>
         <property name="hexpand">true</property>
         <child>
           <object class="GtkBox">
@@ -62,8 +65,11 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkLevelBar" id="duration_scale">
+                      <object class="GtkScale" id="duration_scale">
+                        <property name="orientation">horizontal</property>
                         <property name="visible">false</property>
+                        <property name="hexpand">true</property>
+                        <property name="draw-value">false</property>
                         <property name="margin-start">5</property>
                         <property name="margin-end">5</property>
                       </object>
@@ -87,6 +93,7 @@
     <child type="center">
       <object class="GtkBox">
         <property name="halign">center</property>
+        <property name="valign">center</property>
 
         <child>
           <object class="GtkButton" id="previous">
@@ -106,6 +113,8 @@
         <child>
           <object class="GtkButton" id="playpause">
             <property name="label" translatable="yes">play/pause</property>
+            <property name="valign">center</property>
+            <property name="halign">center</property>
             <property name="icon-name">media-playback-start-symbolic</property>
             <property name="width-request">58</property>
             <property name="height-request">58</property>
@@ -135,6 +144,7 @@
     <child type="end">
       <object class="GtkBox">
         <property name="halign">end</property>
+        <property name="valign">center</property>
         <child>
           <object class="GtkButton" id="network_issue_icon">
             <property name="visible">false</property>
