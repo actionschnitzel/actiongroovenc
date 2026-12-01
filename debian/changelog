@@ -1,3 +1,22 @@
+actiongroovenc (0.6.3) unstable; urgency=medium
+
+  * Add a Save button for saving the queue as a playlist,
+    hide the clear queue button while the playlist name is edited, and report
+    errors when the playlist cannot be saved.
+  * Create playlists reliably on Nextcloud servers that
+    redirect requests without session cookies.
+  * Replace the song progress bar with a seekable slider that
+    uses the real media duration and updates more smoothly; debounce seeking
+    and keep playback running while scrubbing.
+  * Make the now playing area of the control bar taller
+    without a scrollbar and keep the playback buttons vertically centered.
+  * Add an equalizer popup with ten bands and presets to the
+    main menu, backed by a new GStreamer audio player that replaces
+    Gtk.MediaFile.
+  * Add German translations for the new strings.
+
+ -- Actionschnitzel <actionschnitzel@guideos.de>  Tue, 01 Dec 2026 13:45:17 +0100
+
 actiongroovenc (0.6.2) unstable; urgency=medium
 
   * DE (2026-11-15): Add an upload dialog to the main menu for individual
