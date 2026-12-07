@@ -94,6 +94,12 @@ jobs:
             -czf "$GITHUB_WORKSPACE/.ci/arch/actiongroovenc.tar.gz" actiongroovenc
           cp PKGBUILD "$GITHUB_WORKSPACE/.ci/arch/PKGBUILD"
 
+          debian_version="$(sed -n '1s/^[^(]*(\([^)]*\)).*/\1/p' debian/changelog)"
+          pkgver="${debian_version##*:}"
+          pkgver="${pkgver%-*}"
+          test -n "$pkgver"
+          sed -i "s|^pkgver=.*|pkgver=$pkgver|" "$GITHUB_WORKSPACE/.ci/arch/PKGBUILD"
+
           pkgname="$(sed -n 's/^pkgname=//p' PKGBUILD)"
           sed -i \
             "s|^source=.*|source=(\"${pkgname}.tar.gz::file://$GITHUB_WORKSPACE/.ci/arch/${pkgname}.tar.gz\")|" \

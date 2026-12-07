@@ -49,12 +49,17 @@ class EqualizerDialog(Adw.Dialog):
                 (_("Treble boost"), "treble"),
                 (_("Rock"), "rock"),
                 (_("Pop"), "pop"),
+                (_("Electro"), "electro"),
                 (_("Vocal"), "vocal"),
+                (_("Custom"), None),
             ]
             preset_row = Gtk.Box(spacing=12)
             preset_row.append(Gtk.Label(label=_("Preset"), hexpand=True, xalign=0))
             self._preset_dropdown = Gtk.DropDown.new_from_strings(
                 [name for name, _key in self._preset_names]
+            )
+            self._preset_dropdown.set_selected(
+                self._preset_index_for_gains(self._equalizer.gains)
             )
             self._preset_dropdown.connect("notify::selected", self._on_preset_selected)
             preset_row.append(self._preset_dropdown)
@@ -94,6 +99,21 @@ class EqualizerDialog(Adw.Dialog):
         if self._updating:
             return
         self._equalizer.set_gain(band, scale.get_value())
+        self._preset_dropdown.set_selected(
+            self._preset_index_for_gains(self._equalizer.gains)
+        )
+
+    def _preset_index_for_gains(self, gains):
+        for index, (_name, key) in enumerate(self._preset_names):
+            if key is not None and all(
+                abs(gain - preset_gain) < 1e-6
+                for gain, preset_gain in zip(gains, EQ_PRESETS[key])
+            ):
+                return index
+        return next(
+            index for index, (_name, key) in enumerate(self._preset_names)
+            if key is None
+        )
 
     def _set_gains(self, gains):
         self._updating = True
@@ -106,7 +126,10 @@ class EqualizerDialog(Adw.Dialog):
         if self._updating:
             return
         key = self._preset_names[dropdown.get_selected()][1]
-        self._set_gains(EQ_PRESETS[key])
+        if key is not None:
+            self._set_gains(EQ_PRESETS[key])
 
     def _on_reset(self, _button):
-        self._set_gains(EQ_PRESETS["flat"])
+        self._preset_dropdown.set_selected(
+            self._preset_index_for_gains(EQ_PRESETS["flat"])
+        )

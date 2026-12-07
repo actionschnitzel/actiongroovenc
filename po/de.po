@@ -911,8 +911,16 @@ msgid "Pop"
 msgstr "Pop"
 
 #: src/widgets/equalizer_dialog.py
+msgid "Electro"
+msgstr "Elektro"
+
+#: src/widgets/equalizer_dialog.py
 msgid "Vocal"
 msgstr "Gesang"
+
+#: src/widgets/equalizer_dialog.py
+msgid "Custom"
+msgstr "Persönlich"
 
 #: src/widgets/equalizer_dialog.py
 msgid "Preset"
