@@ -68,9 +68,15 @@ GStreamer from the host or runtime. Extract it and run `actiongroovenc/actiongro
 It is tested with Python 3.14 in the GNOME Platform 51 runtime, which provides
 these system dependencies.
 
-To build the archive, install Meson, Ninja, gettext, GLib development tools and
-pip, then run `python3 packaging/build-portable.py dist/portable`. The Python
-dependencies are downloaded as hash-verified, architecture-independent wheels.
+To build the archive, install Meson, Ninja, gettext, GLib development tools,
+desktop-file-utils and pip, then run:
+
+```bash
+python3 packaging/build-portable.py dist/portable
+```
+
+The Python dependencies are downloaded as hash-verified, architecture-independent
+wheels.
 
 ## Contributing and Issues
 

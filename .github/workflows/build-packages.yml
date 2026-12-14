@@ -21,8 +21,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
-            flatpak gettext libglib2.0-dev libglib2.0-dev-bin meson ninja-build \
-            pkg-config python3-pip
+            desktop-file-utils flatpak gettext libglib2.0-dev libglib2.0-dev-bin \
+            meson ninja-build pkg-config python3-pip
 
       - name: Build portable archive
         run: python3 packaging/build-portable.py dist/portable
@@ -54,51 +54,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.event.release.tag_name }}
         run: gh release upload "$TAG" dist/portable/*.tar.gz --clobber
-
-  flatpak:
-    name: Build Flatpak bundle
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v5
-
-      - name: Install Flatpak build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y \
-            appstream-compose \
-            flatpak \
-            flatpak-builder
-          sudo flatpak remote-add --if-not-exists flathub \
-            https://dl.flathub.org/repo/flathub.flatpakrepo
-          sudo flatpak install --assumeyes --noninteractive flathub \
-            org.gnome.Platform//51 \
-            org.gnome.Sdk//51
-
-      - name: Build Flatpak bundle
-        run: |
-          flatpak-builder --force-clean --repo=repo \
-            build-dir io.github.actionschnitzel.actiongroovenc.json
-          mkdir -p dist/flatpak
-          flatpak build-bundle \
-            --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
-            repo dist/flatpak/io.github.actionschnitzel.actiongroovenc.flatpak \
-            io.github.actionschnitzel.actiongroovenc
-
-      - uses: actions/upload-artifact@v5
-        with:
-          name: flatpak-bundle
-          path: dist/flatpak/*.flatpak
-          if-no-files-found: error
-
-      - name: Attach to release
-        if: github.event_name == 'release'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" dist/flatpak/*.flatpak --clobber
 
   debian:
     name: Build Debian package
