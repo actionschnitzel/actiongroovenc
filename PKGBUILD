@@ -1,6 +1,6 @@
 # Maintainer: Actionschnitzel <actionschnitzel@guideos.de>
 pkgname=actiongroovenc
-pkgver=0.6.1
+pkgver=0.6.5
 pkgrel=1
 pkgdesc="GNOME client for Nextcloud Music"
 arch=('any')

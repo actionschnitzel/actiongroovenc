@@ -25,6 +25,7 @@ from gettext import gettext as _
 
 from gi.repository import GObject, Gtk, Gio
 from .albumlistitem import AlbumListItem
+from .client import update_album_art
 from .song_row import SongRow
 from html import escape
 
@@ -54,6 +55,7 @@ class AlbumHeader(Gtk.Box):
         self._track_elements = Gio.ListStore()
         self._album = None
         self._cover_image.set_size_request(128, 128)
+        update_album_art(self._cover_image)
         self.clicked_song = None
 
         song_item_factory = Gtk.SignalListItemFactory()
@@ -86,7 +88,7 @@ class AlbumHeader(Gtk.Box):
             self._album_year_label.set_text("")
 
     def set_cover(self, cover_file):
-        self._cover_image.set_filename(cover_file)
+        update_album_art(self._cover_image, cover_file)
 
     def set_tracks(self, tracks):
         self._track_elements.remove_all()

@@ -25,7 +25,7 @@ from gi.repository import Gio, GObject, GLib
 from html import escape
 from .albumtile import AlbumTile
 from .queueitem import QueueItem
-from .client import NextcloudMusicClient
+from .client import NextcloudMusicClient, update_album_art
 from html import escape
 
 
@@ -73,6 +73,7 @@ class Controls(Gtk.Box):
     def __init__(self):
         super().__init__()
         self.set_size_request(120, 80)
+        update_album_art(self.cover)
         self.volumescale.set_range(0, 100)
         self.volumescale.set_increments(5,10)
         self.volumescale.set_size_request(150, 30)
@@ -303,7 +304,10 @@ class Controls(Gtk.Box):
         song_title = queue_item.title
         artist_title = self._client.artist_name_by_id[queue_item.artist_id]
         album_title = self._client.album_name_by_id[queue_item.album_id]
-        self.cover.set_filename(NextcloudMusicClient.get_cover_from_album_id(queue_item.album_id))
+        update_album_art(
+            self.cover,
+            NextcloudMusicClient.get_cover_from_album_id(queue_item.album_id),
+        )
         self.now_playing_label.set_text(song_title)
         self.current_album_artist.set_markup(f"{escape(artist_title)}: <i>{escape(album_title)}</i>")
         self.play_pause_button.set_icon_name("media-playback-pause-symbolic")

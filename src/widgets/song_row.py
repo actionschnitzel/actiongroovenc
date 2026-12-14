@@ -26,7 +26,7 @@ import logging
 
 from gi.repository import GObject, Gtk, Gdk
 from .albumlistitem import AlbumListItem
-from .client import NextcloudMusicClient
+from .client import NextcloudMusicClient, update_album_art
 from html import escape
 
 
@@ -54,6 +54,7 @@ class SongRow(Gtk.Box):
         self.window = None
         self.list_item = None
         self.album_id = None
+        update_album_art(self.cover)
         self.drag_enabled = False
         self.setup_queue_drag()
 
@@ -104,7 +105,10 @@ class SongRow(Gtk.Box):
         self.album_id = album_id
 
     def set_cover_callback(self, foo, bar, baz):
-        self.cover.set_filename(NextcloudMusicClient.get_cover_from_album_id(self.album_id))
+        update_album_art(
+            self.cover,
+            NextcloudMusicClient.get_cover_from_album_id(self.album_id),
+        )
 
     def setup_drag(self, parent):
         # Called once before we have a queue_item

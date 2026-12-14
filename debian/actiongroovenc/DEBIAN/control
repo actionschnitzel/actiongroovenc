@@ -1,0 +1,15 @@
+Package: actiongroovenc
+Version: 0.6.5
+Architecture: all
+Maintainer: Actionschnitzel <actionschnitzel@guideos.de>
+Installed-Size: 396
+Depends: gir1.2-adw-1 (>= 1.7), gir1.2-glib-2.0, gir1.2-gtk-4.0, gir1.2-secret-1, python3, python3-gi, python3-requests, dconf-gsettings-backend | gsettings-backend
+Conflicts: nextgroove
+Replaces: nextgroove
+Section: gnome
+Priority: optional
+Homepage: https://gitlab.gnome.org/dean36963/nextgroove
+Description: GNOME client for Nextcloud Music
+ ActionGrooveNC is a GNOME based client for Nextcloud Music. It allows browsing
+ albums, artists and playlists, managing a play queue and controlling
+ playback via MPRIS.

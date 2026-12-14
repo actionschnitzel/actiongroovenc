@@ -26,6 +26,7 @@ from gettext import gettext as _
 
 from gi.repository import GObject, Gtk, Gio
 from .playlist import PlaylistItem
+from .client import update_album_art
 from .song_row import SongRow
 from html import escape
 
@@ -52,6 +53,7 @@ class PlaylistHeader(Gtk.Box):
         self._track_elements = Gio.ListStore()
         self._album = None
         self._cover_image.set_size_request(128, 128)
+        update_album_art(self._cover_image)
         self.clicked_song = None
         self.window = None
         self.playlist_to_delete = None
@@ -79,7 +81,7 @@ class PlaylistHeader(Gtk.Box):
         self.playlist_name.set_markup(f"<span size=\"xx-large\">{escape(playlist.playlist_name)}</span>")
 
     def set_cover(self, cover_file):
-        self._cover_image.set_filename(cover_file)
+        update_album_art(self._cover_image, cover_file)
 
     def set_tracks(self, tracks):
         self._track_elements.remove_all()

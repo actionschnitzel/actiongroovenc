@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=io.github.actionschnitzel.actiongroovenc
+Exec=/usr/bin/actiongroovenc --gapplication-service

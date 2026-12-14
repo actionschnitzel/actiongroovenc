@@ -1,0 +1,91 @@
+actiongroovenc (0.6.5) unstable; urgency=medium
+
+  * Add a Flatpak manifest and automated release builds for distribution
+    packages.
+  * Make custom symbolic icons adapt to light and dark themes.
+  * Add an English screenshot mode with gradient album-art placeholders and
+    update the screenshots and AppStream references.
+
+ -- Actionschnitzel <actionschnitzel@guideos.de>  Mon, 14 Dec 2026 01:40:00 +0100
+
+actiongroovenc (0.6.4) unstable; urgency=medium
+
+  * Add the Electro equalizer preset.
+  * Show the matching preset or "Custom" for saved and manually adjusted
+    equalizer settings; update the selection when resetting the equalizer.
+  * Use the Debian changelog version for Arch Linux package builds.
+
+ -- KTT73 <ktt73@guideos.de>  Sun, 06 Dec 2026 19:47:41 +0100
+
+actiongroovenc (0.6.3) unstable; urgency=medium
+
+  * Add a Save button for saving the queue as a playlist,
+    hide the clear queue button while the playlist name is edited, and report
+    errors when the playlist cannot be saved.
+  * Create playlists reliably on Nextcloud servers that
+    redirect requests without session cookies.
+  * Replace the song progress bar with a seekable slider that
+    uses the real media duration and updates more smoothly; debounce seeking
+    and keep playback running while scrubbing.
+  * Make the now playing area of the control bar taller
+    without a scrollbar and keep the playback buttons vertically centered.
+  * Add an equalizer popup with ten bands and presets to the
+    main menu, backed by a new GStreamer audio player that replaces
+    Gtk.MediaFile.
+  * Add German translations for the new strings.
+
+ -- Actionschnitzel <actionschnitzel@guideos.de>  Tue, 01 Dec 2026 13:45:17 +0100
+
+actiongroovenc (0.6.2) unstable; urgency=medium
+
+  * DE (2026-11-15): Add an upload dialog to the main menu for individual
+    files and folders, preserving folder structure without overwriting files.
+  * DE (2026-11-15): Determine the destination from Nextcloud Music settings
+    and support session redirects when retrieving them.
+  * DE (2026-11-15): Scan new and modified music files after successful uploads
+    and report scan failures separately.
+  * DE (2026-11-15): Document the upload and refresh workflow and add German
+    translations for the upload dialog.
+  * DE (2026-11-15): Load translations correctly in development and installed
+    application launches.
+  * DE (2026-11-15): Correct and complete German translations across the interface,
+    including settings, library actions and music statistics.
+  * DE (2026-11-15): Change the refresh shortcut to Ctrl+R to avoid the
+    XFCE window manager's Ctrl+F5 workspace shortcut.
+  * DE (2026-11-15): Add Ctrl+U as a shortcut for the upload dialog.
+
+ -- KTT73 <ktt73@guideos.de>  Sun, 15 Nov 2026 14:02:57 +0100
+
+actiongroovenc (0.6.1) unstable; urgency=medium
+
+  * DE (2026-11-14): Move refresh to the first main menu entry, remove its
+    header button, and add the Ctrl+F5 shortcut to the shortcuts window.
+  * DE (2026-11-12): Add a button to refresh the Nextcloud music library and playlists.
+  * Preserve the current library when a refresh fails and prevent duplicate artists on reload.
+  * Require libadwaita 1.7 or newer.
+
+ -- Actionschnitzel <actionschnitzel@guideos.de>  Thu, 12 Nov 2026 18:59:25 +0100
+
+actiongroovenc (0.6) unstable; urgency=medium
+
+  * Rebrand to ActionGrooveNC: new app ID, paths and icons.
+  * Albums are sorted alphabetically.
+  * Add "Add to playlist" submenu to album and playlist song menus; menus open on right click.
+  * Drag songs from album and playlist views into the queue; play dropped song when queue is empty.
+  * Queue is a collapsible, resizable right pane with drag handles and layout polish.
+  * Add search bar and German translation.
+  * Add shuffle/ordered toggle to album and playlist headers; remove items from the queue.
+  * Fix playback crash with ID3-tagged MP3 files.
+  * Fix startup crash outside Flatpak; run from source tree via run-dev.py.
+  * Fix queue position moves and leftover empty header bars in artist and playlist views.
+  * Unify background colors and theme in album, artist, playlist and login views.
+  * Play button styling, separator, rounded control buttons and cover spacing.
+  * Wrapped dialog: duration label, sorted stats files, share row as list.
+
+ -- Actionschnitzel <actionschnitzel@guideos.de>  Wed, 11 Nov 2026 12:00:00 +0100
+
+nextgroove (0.5.1-1) unstable; urgency=medium
+
+  * Initial Debian packaging.
+
+ -- Actionschnitzel <actionschnitzel@guideos.de>  Mon, 09 Nov 2026 19:30:00 +0100

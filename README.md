@@ -10,7 +10,8 @@
 This project is a fork of [NextGroove](https://gitlab.gnome.org/dean36963/nextgroove). Since the original project is no longer maintained, ActionGrooveNC aims to continue its development, improve the existing codebase, and introduce further enhancements.
 
 
-![a](screenshots/screenshot1.png "Screenshot of ActionGrooveNC")
+![a](screenshots/screenshot_1.png "Screenshot of ActionGrooveNC")
+
 
 ## Current Capabilities
 
@@ -47,6 +48,16 @@ Scan failures are reported separately from upload failures.
 
 When running from the source tree with `run-dev.py`, `msgfmt` from the gettext
 package is required to compile the translations.
+
+For English screenshots with a gradient in place of album artwork, start the
+development version with:
+
+```bash
+ACTIONGROOVENC_NO_ALBUM_ART=1 LANGUAGE=en LC_ALL=C.UTF-8 python3 run-dev.py
+```
+
+This only affects that run; starting the app normally restores album artwork
+and uses the system language.
 
 ## Contributing and Issues
 

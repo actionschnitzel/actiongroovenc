@@ -11,6 +11,7 @@ from typing import Optional
 
 from gi.repository import GObject, Gdk, Gtk
 from .albumlistitem import AlbumListItem
+from .client import update_album_art
 
 
 @Gtk.Template(resource_path="/io/github/actionschnitzel/actiongroovenc/gtk/albumtile.ui")
@@ -27,6 +28,7 @@ class AlbumTile(Gtk.Box):
         super().__init__()
         self._album = None
         self._cover_image.set_size_request(128, 128)
+        update_album_art(self._cover_image)
         source = Gtk.DragSource.new()
         source.set_actions(Gdk.DragAction.COPY)
         source.connect("prepare", self._on_drag_prepare)
@@ -50,4 +52,4 @@ class AlbumTile(Gtk.Box):
         self._album_label.set_text(album.album)
 
     def set_cover(self, cover_file):
-        self._cover_image.set_filename(cover_file)
+        update_album_art(self._cover_image, cover_file)

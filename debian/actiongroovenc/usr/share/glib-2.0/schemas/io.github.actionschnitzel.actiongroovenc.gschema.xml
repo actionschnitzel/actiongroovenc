@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="actiongroovenc">
+	<schema id="io.github.actionschnitzel.actiongroovenc" path="/io/github/actionschnitzel/actiongroovenc/">
+    <key name="server" type="s">
+      <default>""</default>
+    </key>
+	  <key name="user" type="s">
+      <default>""</default>
+    </key>
+	  <key name="token" type="s">
+      <default>""</default>
+    </key>
+	  <key name="volume" type="i">
+      <default>100</default>
+    </key>
+	  <key name="cache" type="b">
+      <default>false</default>
+    </key>
+	</schema>
+</schemalist>

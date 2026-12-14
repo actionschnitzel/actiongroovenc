@@ -1,31 +1,46 @@
 {
-    "id" : "io.github.actionschnitzel.actiongroovenc",
-    "runtime" : "org.gnome.Platform",
-    "runtime-version" : "49",
-    "sdk" : "org.gnome.Sdk",
-    "command" : "actiongroovenc",
-    "finish-args" : [
+    "id": "io.github.actionschnitzel.actiongroovenc",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "49",
+    "sdk": "org.gnome.Sdk",
+    "command": "actiongroovenc",
+    "finish-args": [
         "--share=network",
         "--share=ipc",
         "--socket=fallback-x11",
-        "--device=dri",
         "--socket=wayland",
-        "--socket=pulseaudio"
+        "--socket=pulseaudio",
+        "--device=dri",
+        "--talk-name=org.freedesktop.portal.Desktop",
+        "--talk-name=org.freedesktop.portal.FileChooser",
+        "--talk-name=org.freedesktop.portal.OpenURI",
+        "--talk-name=org.freedesktop.portal.Notification",
+        "--talk-name=org.freedesktop.secrets",
+        "--own-name=org.mpris.MediaPlayer2.actiongroovenc"
     ],
-    "modules" : [
+    "add-extensions": {
+        "org.freedesktop.Platform.ffmpeg-full": {
+            "version": "24.08",
+            "directory": "usr/lib/ffmpeg",
+            "add-ld-path": ".",
+            "autodownload": true,
+            "autodelete": false
+        }
+    },
+    "modules": [
         "python3-requests.json",
         {
-            "name" : "actiongroovenc",
-            "builddir" : true,
-            "buildsystem" : "meson",
-            "sources" : [
+            "name": "actiongroovenc",
+            "builddir": true,
+            "buildsystem": "meson",
+            "sources": [
                 {
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/dean36963/nextgroove",
-                    "tag" : "0.5.1-rc1"
+                    "type": "git",
+                    "url": "https://github.com/actionschnitzel/actiongroovenc.git",
+                    "tag": "0.6.5"
                 }
             ],
-            "config-opts" : [
+            "config-opts": [
                 "--libdir=lib"
             ]
         }

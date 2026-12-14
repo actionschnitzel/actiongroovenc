@@ -17,7 +17,7 @@
     </child>
     <child>
       <object class="GtkButton" id="drag_source">
-        <property name="icon-name">double-ended-arrows-vertical</property>
+        <property name="icon-name">double-ended-arrows-vertical-symbolic</property>
         <property name="visible">false</property>
         <property name="halign">start</property>
         <property name="valign">center</property>

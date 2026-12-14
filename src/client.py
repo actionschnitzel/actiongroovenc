@@ -36,6 +36,19 @@ from .queueitem import QueueItem
 from .login_request_result import LoginRequestResult
 
 
+def album_art_disabled():
+    return os.environ.get("ACTIONGROOVENC_NO_ALBUM_ART") == "1"
+
+
+def update_album_art(picture, cover_file=None):
+    if album_art_disabled():
+        picture.set_paintable(None)
+        picture.set_visible(True)
+        picture.add_css_class("screenshot-cover")
+    elif cover_file:
+        picture.set_filename(cover_file)
+
+
 class NextcloudMusicClient(GObject.Object):
 
     TMP_DIR = "/tmp/io.github.actionschnitzel.actiongroovenc/"
@@ -295,6 +308,8 @@ class NextcloudMusicClient(GObject.Object):
             cover_file.write(response.content)
 
     def download_cover_async_generic(self, album_id, cover_url, widget, callback):
+        if album_art_disabled():
+            return
         task = Gio.Task.new(widget, None, callback, None)
         task.set_return_on_cancel(False)
         task.set_task_data(album_id)
@@ -332,6 +347,8 @@ class NextcloudMusicClient(GObject.Object):
 
 
     def download_playlist_cover_async(self, playlist_id, cover_url, widget):
+        if album_art_disabled():
+            return
         task = Gio.Task.new(widget, None, self.playlist_cover_downloaded, None)
         task.set_return_on_cancel(False)
         task.set_task_data(playlist_id)

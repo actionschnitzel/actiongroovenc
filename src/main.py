@@ -41,11 +41,12 @@ class NextcloudmusicApplication(Adw.Application):
     _window = None
     _client = None
 
-    def __init__(self):
+    def __init__(self, version):
         super().__init__(
             application_id="io.github.actionschnitzel.actiongroovenc",
             flags=Gio.ApplicationFlags.DEFAULT_FLAGS,
         )
+        self.version = version
         self.create_action("quit", lambda *_: self.quit(), ["<primary>q"])
         self.create_action("about", self.on_about_action)
         self.create_action("preferences", self.on_preferences_action, ["<primary>p"])
@@ -98,7 +99,7 @@ class NextcloudmusicApplication(Adw.Application):
             application_icon="io.github.actionschnitzel.actiongroovenc",
             comments=_("Linux client for Nextcloud Music"),
             developer_name="Dean Birch",
-            version="0.6",
+            version=self.version,
             copyright="© Dean Birch\n\n" + _("This application comes with absolutely no warranty. See the GNU General Public Licence, version 3 or later for details."),
         )
         # Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
@@ -216,5 +217,5 @@ def main(version):
     logging.getLogger().setLevel(logging.DEBUG)
     logging.debug(f"Logging under {NextcloudMusicClient.get_cache_dir()}")
 
-    app = NextcloudmusicApplication()
+    app = NextcloudmusicApplication(version)
     return app.run(sys.argv)
