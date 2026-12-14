@@ -43,8 +43,8 @@ configure_file(
   install_dir: get_option('datadir') / 'dbus-1' / 'services'
 )
 configure_file(
-  input: 'org.mpris.MediaPlayer2.actiongroovenc.service.in',
-  output: 'org.mpris.MediaPlayer2.actiongroovenc.service',
+  input: 'org.mpris.MediaPlayer2.io.github.actionschnitzel.actiongroovenc.service.in',
+  output: 'org.mpris.MediaPlayer2.io.github.actionschnitzel.actiongroovenc.service',
   configuration: service_conf,
   install_dir: get_option('datadir') / 'dbus-1' / 'services'
 )

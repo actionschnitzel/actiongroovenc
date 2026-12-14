@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: ActionGrooveNC
 Upstream-Contact: Dean Birch
-Source: https://gitlab.gnome.org/dean36963/nextgroove
+Source: https://github.com/actionschnitzel/actiongroovenc
 
 Files: *
 Copyright: 2024 Dean Birch

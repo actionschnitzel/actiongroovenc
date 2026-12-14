@@ -77,6 +77,7 @@
         <p>Make symbolic icons adapt to light and dark themes.</p>
         <p>Add gradient album-art placeholders for screenshot testing and
           update the screenshots.</p>
+        <p>Add a portable release archive and fix Flatpak media integration.</p>
       </description>
     </release>
     <release version="0.6.4" date="2026-12-06">

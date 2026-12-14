@@ -104,7 +104,7 @@ class NextcloudmusicApplication(Adw.Application):
         )
         # Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
         about.set_translator_credits(_("translator-credits"))
-        about.set_issue_url("https://gitlab.gnome.org/dean36963/nextgroove/-/issues")
+        about.set_issue_url("https://github.com/actionschnitzel/actiongroovenc/issues")
         about.present(self.props.active_window)
 
 

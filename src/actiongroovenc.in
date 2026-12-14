@@ -29,6 +29,11 @@ VERSION = '@VERSION@'
 pkgdatadir = '@pkgdatadir@'
 localedir = '@localedir@'
 
+bundle_root = os.environ.get('ACTIONGROOVENC_BUNDLE_ROOT')
+if bundle_root:
+    pkgdatadir = os.path.join(bundle_root, 'share', 'actiongroovenc')
+    localedir = os.path.join(bundle_root, 'share', 'locale')
+
 sys.path.insert(1, pkgdatadir)
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 locale.bindtextdomain('actiongroovenc', localedir)

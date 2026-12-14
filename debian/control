@@ -11,7 +11,7 @@ Build-Depends: debhelper-compat (= 13),
                meson (>= 1.0.0),
                pkg-config
 Standards-Version: 4.7.0
-Homepage: https://gitlab.gnome.org/dean36963/nextgroove
+Homepage: https://github.com/actionschnitzel/actiongroovenc
 Rules-Requires-Root: no
 
 Package: actiongroovenc

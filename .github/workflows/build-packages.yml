@@ -9,6 +9,52 @@ permissions:
   contents: read
 
 jobs:
+  portable:
+    name: Build portable archive
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            flatpak gettext libglib2.0-dev libglib2.0-dev-bin meson ninja-build \
+            pkg-config python3-pip
+
+      - name: Build portable archive
+        run: python3 packaging/build-portable.py dist/portable
+
+      - name: Test portable archive in GNOME runtime
+        run: |
+          sudo flatpak remote-add --if-not-exists flathub \
+            https://dl.flathub.org/repo/flathub.flatpakrepo
+          sudo flatpak install --assumeyes --noninteractive flathub org.gnome.Platform//51
+          mkdir -p "$RUNNER_TEMP/portable-test"
+          tar -xzf dist/portable/*.tar.gz -C "$RUNNER_TEMP/portable-test"
+          flatpak run --filesystem="$RUNNER_TEMP/portable-test:ro" --command=sh \
+            org.gnome.Platform//51 -c '
+              export GSETTINGS_SCHEMA_DIR="$1/usr/share/glib-2.0/schemas"
+              gsettings list-keys io.github.actionschnitzel.actiongroovenc >/dev/null
+              "$1/actiongroovenc" --help
+            ' sh "$RUNNER_TEMP/portable-test/actiongroovenc"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: portable-archive
+          path: dist/portable/*.tar.gz
+          if-no-files-found: error
+
+      - name: Attach to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/portable/*.tar.gz --clobber
+
   flatpak:
     name: Build Flatpak bundle
     runs-on: ubuntu-24.04
@@ -21,13 +67,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
+            appstream-compose \
             flatpak \
             flatpak-builder
           sudo flatpak remote-add --if-not-exists flathub \
             https://dl.flathub.org/repo/flathub.flatpakrepo
           sudo flatpak install --assumeyes --noninteractive flathub \
-            org.gnome.Platform//49 \
-            org.gnome.Sdk//49
+            org.gnome.Platform//51 \
+            org.gnome.Sdk//51
 
       - name: Build Flatpak bundle
         run: |

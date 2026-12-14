@@ -1,3 +1,0 @@
-[D-BUS Service]
-Name=org.mpris.MediaPlayer2.actiongroovenc
-Exec=@bindir@/actiongroovenc --gapplication-service

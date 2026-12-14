@@ -59,6 +59,19 @@ ACTIONGROOVENC_NO_ALBUM_ART=1 LANGUAGE=en LC_ALL=C.UTF-8 python3 run-dev.py
 This only affects that run; starting the app normally restores album artwork
 and uses the system language.
 
+## Portable release archive
+
+Releases include an architecture-independent `actiongroovenc-VERSION-linux-any.tar.gz`
+for packaging services such as FlatPark. It bundles Requests and its Python
+dependencies, but needs Python 3, PyGObject, GTK 4, libadwaita, libsecret and
+GStreamer from the host or runtime. Extract it and run `actiongroovenc/actiongroovenc`.
+It is tested with Python 3.14 in the GNOME Platform 51 runtime, which provides
+these system dependencies.
+
+To build the archive, install Meson, Ninja, gettext, GLib development tools and
+pip, then run `python3 packaging/build-portable.py dist/portable`. The Python
+dependencies are downloaded as hash-verified, architecture-independent wheels.
+
 ## Contributing and Issues
 
 Haven't defined a contributing guide yet at such an early stage.
