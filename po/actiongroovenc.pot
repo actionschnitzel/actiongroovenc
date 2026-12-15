@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: actiongroovenc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 14:34+0100\n"
+"POT-Creation-Date: 2026-12-15 06:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: data/io.github.actionschnitzel.actiongroovenc.desktop.in:2
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:8
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:9
 #: src/gtk/window.ui:6
 msgid "ActionGrooveNC"
 msgstr ""
@@ -28,70 +28,70 @@ msgstr ""
 msgid "GTK;"
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:9
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:10
 msgid "Play music from Nextcloud"
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:11
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:12
 msgid ""
 "ActionGrooveNC lets you browse and play songs from your Nextcloud instance "
 "(with Nextcloud Music installed)."
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:12
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:13
 msgid "Features:"
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:14
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:15
 msgid "Connects to a Nextcloud instance of your choice."
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:15
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:16
 msgid ""
 "Does download album art, images in screenshots are modified for copyright "
 "reasons."
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:16
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:17
 msgid ""
 "Can select albums, playlists or individual songs from either to the queue."
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:17
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:18
 msgid ""
 "Basic MPRIS support allowing to be controlled via common controls and "
 "shortcuts."
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:18
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:19
 msgid "Can create playlists from the current play queue."
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:19
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:20
 msgid "Able to optionally cache songs"
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:24
-msgid "Dean Birch"
-msgstr ""
-
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:48
-msgid "Nextcloud"
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:25
+msgid "Timo Westphal"
 msgstr ""
 
 #: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:49
+msgid "Nextcloud"
+msgstr ""
+
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:50
 msgid "Music"
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:61
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:62
 msgid "Screenshot of the album view of ActionGrooveNC"
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:65
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:66
 msgid "Album details view of ActionGrooveNC"
 msgstr ""
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:69
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:70
 msgid "Viewing a playlist in ActionGrooveNC"
 msgstr ""
 
@@ -125,33 +125,33 @@ msgid "Play shuffled"
 msgstr ""
 
 #: src/gtk/albumheader.ui:136 src/gtk/albumheader.ui:152
-#: src/gtk/playlistheader.ui:128 src/gtk/window.ui:409
+#: src/gtk/playlistheader.ui:128 src/gtk/window.ui:413
 msgid "_Play"
 msgstr ""
 
 #: src/gtk/albumheader.ui:140 src/gtk/albumheader.ui:156
-#: src/gtk/playlistheader.ui:132 src/gtk/window.ui:417
+#: src/gtk/playlistheader.ui:132 src/gtk/window.ui:421
 msgid "_Add to queue"
 msgstr ""
 
 #: src/gtk/albumheader.ui:144 src/gtk/albumheader.ui:160
-#: src/gtk/playlistheader.ui:136 src/gtk/window.ui:421
+#: src/gtk/playlistheader.ui:136 src/gtk/window.ui:425
 msgid "_Add to queue (play next)"
 msgstr ""
 
-#: src/gtk/controls.ui:93
+#: src/gtk/controls.ui:100
 msgid "prev"
 msgstr ""
 
-#: src/gtk/controls.ui:108
+#: src/gtk/controls.ui:115
 msgid "play/pause"
 msgstr ""
 
-#: src/gtk/controls.ui:121
+#: src/gtk/controls.ui:130
 msgid "next"
 msgstr ""
 
-#: src/gtk/controls.ui:154
+#: src/gtk/controls.ui:164
 msgid "vol"
 msgstr ""
 
@@ -324,24 +324,9 @@ msgid "Summary"
 msgstr ""
 
 #. Translators: Button
-#: src/gtk/play_stats_dialog.ui:293 src/main.py:116
+#: src/gtk/play_stats_dialog.ui:293 src/main.py:127
+#: src/widgets/queue_page.py:220
 msgid "Close"
-msgstr ""
-
-#: src/widgets/queue_page.py:216
-msgid "Could not save playlist"
-msgstr ""
-
-#: src/client.py:494
-msgid "Nextcloud returned HTTP %(status)s while checking playlists"
-msgstr ""
-
-#: src/client.py:516
-msgid "Nextcloud returned HTTP %(status)s while creating the playlist"
-msgstr ""
-
-#: src/client.py:522
-msgid "Nextcloud returned an invalid response while creating the playlist"
 msgstr ""
 
 #: src/gtk/playlistheader.ui:106 src/gtk/playlistheader.ui:112
@@ -352,11 +337,11 @@ msgstr ""
 msgid "Save current queue as playlist"
 msgstr ""
 
-#: src/gtk/queuepage.ui:26
+#: src/gtk/queuepage.ui:27
 msgid "Clear queue"
 msgstr ""
 
-#: src/gtk/queuepage.ui:36
+#: src/gtk/queuepage.ui:37
 msgid "Name of Playlist"
 msgstr ""
 
@@ -368,7 +353,7 @@ msgstr ""
 msgid "Cancel save as playlist"
 msgstr ""
 
-#: src/gtk/queuepage.ui:66
+#: src/gtk/queuepage.ui:76
 msgid "Drop songs here"
 msgstr ""
 
@@ -433,7 +418,7 @@ msgstr ""
 msgid "Welcome"
 msgstr ""
 
-#: src/gtk/window.ui:113 src/window.py:287
+#: src/gtk/window.ui:113 src/window.py:289
 msgid "Retrieving collection..."
 msgstr ""
 
@@ -477,69 +462,87 @@ msgid "_Upload"
 msgstr ""
 
 #: src/gtk/window.ui:387
-msgid "_Preferences"
+msgid "_Equalizer"
 msgstr ""
 
 #: src/gtk/window.ui:391
-msgid "_Keyboard Shortcuts"
+msgid "_Preferences"
 msgstr ""
 
 #: src/gtk/window.ui:395
+msgid "_Keyboard Shortcuts"
+msgstr ""
+
+#: src/gtk/window.ui:399
 msgid "_About ActionGrooveNC"
 msgstr ""
 
-#: src/gtk/window.ui:401
+#: src/gtk/window.ui:405
 msgid "_ActionGrooveNC Wrapped"
 msgstr ""
 
-#: src/gtk/window.ui:413
+#: src/gtk/window.ui:417
 msgid "_View details"
 msgstr ""
 
 #. Send errors back for toast on welcome page
-#: src/client.py:208
+#: src/client.py:245
 #, python-format
 msgid "Error: got HTTP status code %(status)s when checking collection"
 msgstr ""
 
-#: src/client.py:221
+#: src/client.py:258
 #, python-format
 msgid "Error: Got exception %(error)s"
 msgstr ""
 
-#: src/client.py:412
+#: src/client.py:453
 #, python-format
 msgid "Got status %(status)s from downloading song"
 msgstr ""
 
-#: src/client.py:502
+#: src/client.py:521
+#, python-format
+msgid "Nextcloud returned HTTP %(status)s while checking playlists"
+msgstr ""
+
+#: src/client.py:542
+#, python-format
+msgid "Nextcloud returned HTTP %(status)s while creating the playlist"
+msgstr ""
+
+#: src/client.py:548
+msgid "Nextcloud returned an invalid response while creating the playlist"
+msgstr ""
+
+#: src/client.py:584
 msgid "_Add to playlist"
 msgstr ""
 
-#: src/main.py:83
+#: src/main.py:87
 msgid "Please login to a Nextcloud instance to use ActionGrooveNC."
 msgstr ""
 
-#: src/main.py:97
+#: src/main.py:101
 msgid "Linux client for Nextcloud Music"
 msgstr ""
 
-#: src/main.py:100
+#: src/main.py:108
 msgid ""
 "This application comes with absolutely no warranty. See the GNU General "
 "Public Licence, version 3 or later for details."
 msgstr ""
 
 #. Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
-#: src/main.py:103
+#: src/main.py:114
 msgid "translator-credits"
 msgstr ""
 
-#: src/main.py:115 src/widgets/upload_dialog.py:12
+#: src/main.py:126 src/widgets/upload_dialog.py:12
 msgid "Upload to Nextcloud"
 msgstr ""
 
-#: src/main.py:115
+#: src/main.py:126
 msgid "Please log in before uploading."
 msgstr ""
 
@@ -569,7 +572,7 @@ msgstr ""
 msgid "Do you want to sign out?"
 msgstr ""
 
-#: src/settings.py:78 src/widgets/playlist_header.py:167
+#: src/settings.py:78 src/widgets/playlist_header.py:169
 msgid "Cancel"
 msgstr ""
 
@@ -677,11 +680,11 @@ msgstr ""
 msgid "Music scan failed: %(reason)s"
 msgstr ""
 
-#: src/window.py:307
+#: src/window.py:309
 msgid "Error retrieving library, check connection and retry, or login again."
 msgstr ""
 
-#: src/widgets/album_header.py:84
+#: src/widgets/album_header.py:86
 #, python-format
 msgid "Released %(year)s"
 msgstr ""
@@ -764,13 +767,65 @@ msgstr ""
 msgid "%(title)s (since %(date)s)"
 msgstr ""
 
-#: src/widgets/playlist_header.py:166
+#: src/widgets/playlist_header.py:168
 #, python-format
 msgid "Are you sure you want to delete playlist: '%(name)s'"
 msgstr ""
 
-#: src/widgets/playlist_header.py:167
+#: src/widgets/playlist_header.py:169
 msgid "Delete"
+msgstr ""
+
+#: src/widgets/queue_page.py:218
+msgid "Could not save playlist"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:27
+msgid "Equalizer"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:41
+msgid "The GStreamer equalizer plugin is not installed."
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:47
+msgid "Flat"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:48
+msgid "Bass boost"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:49
+msgid "Treble boost"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:50
+msgid "Rock"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:51
+msgid "Pop"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:52
+msgid "Electro"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:53
+msgid "Vocal"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:54
+msgid "Custom"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:57
+msgid "Preset"
+msgstr ""
+
+#: src/widgets/equalizer_dialog.py:88
+msgid "Reset"
 msgstr ""
 
 #: src/widgets/upload_dialog.py:26
@@ -832,56 +887,4 @@ msgstr ""
 
 #: src/widgets/upload_dialog.py:147
 msgid "Upload failed unexpectedly. See the application log for details."
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "_Equalizer"
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "Equalizer"
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "The GStreamer equalizer plugin is not installed."
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "Flat"
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "Bass boost"
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "Treble boost"
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "Rock"
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "Pop"
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "Electro"
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "Vocal"
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "Custom"
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "Preset"
-msgstr ""
-
-#: src/widgets/equalizer_dialog.py
-msgid "Reset"
 msgstr ""

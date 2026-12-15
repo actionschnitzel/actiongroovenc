@@ -1,12 +1,13 @@
 # German translation for ActionGrooveNC.
-# Copyright (C) 2026 Dean Birch
+# Copyright (C) 2024 Dean Birch
+# Copyright (C) 2026 Timo Westphal <actionschnitzel@guideos.de>
 # This file is distributed under the same license as the ActionGrooveNC package.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: ActionGrooveNC\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 14:34+0100\n"
+"POT-Creation-Date: 2026-12-15 06:01+0100\n"
 "PO-Revision-Date: 2026-11-10 00:02+0100\n"
 "Last-Translator: Timo\n"
 "Language-Team: German\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: data/io.github.actionschnitzel.actiongroovenc.desktop.in:2
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:8
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:9
 #: src/gtk/window.ui:6
 msgid "ActionGrooveNC"
 msgstr "ActionGrooveNC"
@@ -26,11 +27,11 @@ msgstr "ActionGrooveNC"
 msgid "GTK;"
 msgstr "GTK;"
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:9
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:10
 msgid "Play music from Nextcloud"
 msgstr "Musik aus Nextcloud abspielen"
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:11
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:12
 msgid ""
 "ActionGrooveNC lets you browse and play songs from your Nextcloud instance "
 "(with Nextcloud Music installed)."
@@ -38,15 +39,15 @@ msgstr ""
 "Mit ActionGrooveNC kannst du Songs aus deiner Nextcloud-Instanz durchsuchen "
 "und abspielen (mit installierter Nextcloud Music)."
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:12
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:13
 msgid "Features:"
 msgstr "Funktionen:"
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:14
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:15
 msgid "Connects to a Nextcloud instance of your choice."
 msgstr "Verbindet sich mit einer Nextcloud-Instanz deiner Wahl."
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:15
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:16
 msgid ""
 "Does download album art, images in screenshots are modified for copyright "
 "reasons."
@@ -54,14 +55,14 @@ msgstr ""
 "Lädt Albumcover herunter. Die Bilder in den Screenshots wurden aus "
 "urheberrechtlichen Gründen verändert."
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:16
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:17
 msgid ""
 "Can select albums, playlists or individual songs from either to the queue."
 msgstr ""
 "Alben, Playlists oder einzelne Songs können zur Warteschlange hinzugefügt "
 "werden."
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:17
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:18
 msgid ""
 "Basic MPRIS support allowing to be controlled via common controls and "
 "shortcuts."
@@ -69,35 +70,35 @@ msgstr ""
 "Grundlegende MPRIS-Unterstützung, sodass die Wiedergabe über gängige "
 "Steuerelemente und Tastenkürzel gesteuert werden kann."
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:18
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:19
 msgid "Can create playlists from the current play queue."
 msgstr "Aus der aktuellen Warteschlange können Playlists erstellt werden."
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:19
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:20
 msgid "Able to optionally cache songs"
 msgstr "Songs können optional zwischengespeichert werden"
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:24
-msgid "Dean Birch"
-msgstr "Dean Birch"
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:25
+msgid "Timo Westphal"
+msgstr "Timo Westphal"
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:48
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:49
 msgid "Nextcloud"
 msgstr "Nextcloud"
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:49
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:50
 msgid "Music"
 msgstr "Musik"
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:61
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:62
 msgid "Screenshot of the album view of ActionGrooveNC"
 msgstr "Screenshot der Albumansicht von ActionGrooveNC"
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:65
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:66
 msgid "Album details view of ActionGrooveNC"
 msgstr "Albumdetails in ActionGrooveNC"
 
-#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:69
+#: data/io.github.actionschnitzel.actiongroovenc.metainfo.xml.in:70
 msgid "Viewing a playlist in ActionGrooveNC"
 msgstr "Anzeige einer Playlist in ActionGrooveNC"
 
@@ -131,33 +132,33 @@ msgid "Play shuffled"
 msgstr "Zufällig abspielen"
 
 #: src/gtk/albumheader.ui:136 src/gtk/albumheader.ui:152
-#: src/gtk/playlistheader.ui:128 src/gtk/window.ui:409
+#: src/gtk/playlistheader.ui:128 src/gtk/window.ui:413
 msgid "_Play"
 msgstr "_Abspielen"
 
 #: src/gtk/albumheader.ui:140 src/gtk/albumheader.ui:156
-#: src/gtk/playlistheader.ui:132 src/gtk/window.ui:417
+#: src/gtk/playlistheader.ui:132 src/gtk/window.ui:421
 msgid "_Add to queue"
 msgstr "Zur _Warteschlange hinzufügen"
 
 #: src/gtk/albumheader.ui:144 src/gtk/albumheader.ui:160
-#: src/gtk/playlistheader.ui:136 src/gtk/window.ui:421
+#: src/gtk/playlistheader.ui:136 src/gtk/window.ui:425
 msgid "_Add to queue (play next)"
 msgstr "Zur _Warteschlange hinzufügen (als Nächstes)"
 
-#: src/gtk/controls.ui:93
+#: src/gtk/controls.ui:100
 msgid "prev"
 msgstr "Zurück"
 
-#: src/gtk/controls.ui:108
+#: src/gtk/controls.ui:115
 msgid "play/pause"
 msgstr "Wiedergabe/Pause"
 
-#: src/gtk/controls.ui:121
+#: src/gtk/controls.ui:130
 msgid "next"
 msgstr "Weiter"
 
-#: src/gtk/controls.ui:154
+#: src/gtk/controls.ui:164
 msgid "vol"
 msgstr "Lautstärke"
 
@@ -349,25 +350,10 @@ msgid "Summary"
 msgstr "Zusammenfassung"
 
 #. Translators: Button
-#: src/gtk/play_stats_dialog.ui:293 src/main.py:116
+#: src/gtk/play_stats_dialog.ui:293 src/main.py:127
+#: src/widgets/queue_page.py:220
 msgid "Close"
 msgstr "Schließen"
-
-#: src/widgets/queue_page.py:216
-msgid "Could not save playlist"
-msgstr "Playlist konnte nicht gespeichert werden"
-
-#: src/client.py:494
-msgid "Nextcloud returned HTTP %(status)s while checking playlists"
-msgstr "Nextcloud lieferte beim Abrufen der Playlists den HTTP-Status %(status)s zurück"
-
-#: src/client.py:516
-msgid "Nextcloud returned HTTP %(status)s while creating the playlist"
-msgstr "Nextcloud lieferte beim Erstellen der Playlist den HTTP-Status %(status)s zurück"
-
-#: src/client.py:522
-msgid "Nextcloud returned an invalid response while creating the playlist"
-msgstr "Nextcloud lieferte beim Erstellen der Playlist eine ungültige Antwort"
 
 #: src/gtk/playlistheader.ui:106 src/gtk/playlistheader.ui:112
 msgid "Delete playlist"
@@ -377,11 +363,11 @@ msgstr "Playlist löschen"
 msgid "Save current queue as playlist"
 msgstr "Aktuelle Warteschlange als Playlist speichern"
 
-#: src/gtk/queuepage.ui:26
+#: src/gtk/queuepage.ui:27
 msgid "Clear queue"
 msgstr "Warteschlange leeren"
 
-#: src/gtk/queuepage.ui:36
+#: src/gtk/queuepage.ui:37
 msgid "Name of Playlist"
 msgstr "Name der Playlist"
 
@@ -393,7 +379,7 @@ msgstr "Speichern"
 msgid "Cancel save as playlist"
 msgstr "Speichern als Playlist abbrechen"
 
-#: src/gtk/queuepage.ui:66
+#: src/gtk/queuepage.ui:76
 msgid "Drop songs here"
 msgstr "Titel hier ablegen"
 
@@ -458,7 +444,7 @@ msgstr "Hauptmenü"
 msgid "Welcome"
 msgstr "Willkommen"
 
-#: src/gtk/window.ui:113 src/window.py:287
+#: src/gtk/window.ui:113 src/window.py:289
 msgid "Retrieving collection..."
 msgstr "Sammlung wird geladen..."
 
@@ -504,56 +490,78 @@ msgid "_Upload"
 msgstr "_Hochladen"
 
 #: src/gtk/window.ui:387
+msgid "_Equalizer"
+msgstr "_Equalizer"
+
+#: src/gtk/window.ui:391
 msgid "_Preferences"
 msgstr "_Einstellungen"
 
-#: src/gtk/window.ui:391
+#: src/gtk/window.ui:395
 msgid "_Keyboard Shortcuts"
 msgstr "_Tastenkürzel"
 
-#: src/gtk/window.ui:395
+#: src/gtk/window.ui:399
 msgid "_About ActionGrooveNC"
 msgstr "_Über ActionGrooveNC"
 
-#: src/gtk/window.ui:401
+#: src/gtk/window.ui:405
 msgid "_ActionGrooveNC Wrapped"
 msgstr "_ActionGrooveNC Wrapped"
 
-#: src/gtk/window.ui:413
+#: src/gtk/window.ui:417
 msgid "_View details"
 msgstr "_Details anzeigen"
 
 #. Send errors back for toast on welcome page
-#: src/client.py:208
+#: src/client.py:245
 #, python-format
 msgid "Error: got HTTP status code %(status)s when checking collection"
 msgstr "Fehler: HTTP-Status %(status)s beim Abrufen der Sammlung"
 
-#: src/client.py:221
+#: src/client.py:258
 #, python-format
 msgid "Error: Got exception %(error)s"
 msgstr "Fehler: Ausnahme %(error)s"
 
-#: src/client.py:412
+#: src/client.py:453
 #, python-format
 msgid "Got status %(status)s from downloading song"
 msgstr "HTTP-Status %(status)s beim Herunterladen des Titels"
 
-#: src/client.py:502
+#: src/client.py:521
+#, python-format
+msgid "Nextcloud returned HTTP %(status)s while checking playlists"
+msgstr ""
+"Nextcloud lieferte beim Abrufen der Playlists den HTTP-Status %(status)s "
+"zurück"
+
+#: src/client.py:542
+#, python-format
+msgid "Nextcloud returned HTTP %(status)s while creating the playlist"
+msgstr ""
+"Nextcloud lieferte beim Erstellen der Playlist den HTTP-Status %(status)s "
+"zurück"
+
+#: src/client.py:548
+msgid "Nextcloud returned an invalid response while creating the playlist"
+msgstr "Nextcloud lieferte beim Erstellen der Playlist eine ungültige Antwort"
+
+#: src/client.py:584
 msgid "_Add to playlist"
 msgstr "Zur _Playlist hinzufügen"
 
-#: src/main.py:83
+#: src/main.py:87
 msgid "Please login to a Nextcloud instance to use ActionGrooveNC."
 msgstr ""
 "Bitte melde dich bei einer Nextcloud-Instanz an, um ActionGrooveNC zu "
 "verwenden."
 
-#: src/main.py:97
+#: src/main.py:101
 msgid "Linux client for Nextcloud Music"
 msgstr "Linux-Client für Nextcloud Music"
 
-#: src/main.py:100
+#: src/main.py:108
 msgid ""
 "This application comes with absolutely no warranty. See the GNU General "
 "Public Licence, version 3 or later for details."
@@ -562,15 +570,15 @@ msgstr ""
 "findest du in der GNU General Public License, Version 3 oder neuer."
 
 #. Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
-#: src/main.py:103
+#: src/main.py:114
 msgid "translator-credits"
 msgstr "Actionschnitzel"
 
-#: src/main.py:115 src/widgets/upload_dialog.py:12
+#: src/main.py:126 src/widgets/upload_dialog.py:12
 msgid "Upload to Nextcloud"
 msgstr "In Nextcloud hochladen"
 
-#: src/main.py:115
+#: src/main.py:126
 msgid "Please log in before uploading."
 msgstr "Bitte melde dich vor dem Hochladen an."
 
@@ -600,7 +608,7 @@ msgstr "Nextcloud-Verbindung trennen?"
 msgid "Do you want to sign out?"
 msgstr "Möchtest du dich abmelden?"
 
-#: src/settings.py:78 src/widgets/playlist_header.py:167
+#: src/settings.py:78 src/widgets/playlist_header.py:169
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -711,13 +719,13 @@ msgstr "Dieser Pfad kann nicht hochgeladen werden"
 msgid "Music scan failed: %(reason)s"
 msgstr "Musikscan fehlgeschlagen: %(reason)s"
 
-#: src/window.py:307
+#: src/window.py:309
 msgid "Error retrieving library, check connection and retry, or login again."
 msgstr ""
 "Fehler beim Laden der Sammlung. Prüfe die Verbindung und versuche es erneut "
 "oder melde dich erneut an."
 
-#: src/widgets/album_header.py:84
+#: src/widgets/album_header.py:86
 #, python-format
 msgid "Released %(year)s"
 msgstr "Veröffentlicht %(year)s"
@@ -800,14 +808,66 @@ msgstr "Meine Nextcloud-Musikstatistik vom %(start)s bis %(end)s:"
 msgid "%(title)s (since %(date)s)"
 msgstr "%(title)s (seit %(date)s)"
 
-#: src/widgets/playlist_header.py:166
+#: src/widgets/playlist_header.py:168
 #, python-format
 msgid "Are you sure you want to delete playlist: '%(name)s'"
 msgstr "Möchtest du die Playlist „%(name)s“ wirklich löschen?"
 
-#: src/widgets/playlist_header.py:167
+#: src/widgets/playlist_header.py:169
 msgid "Delete"
 msgstr "Löschen"
+
+#: src/widgets/queue_page.py:218
+msgid "Could not save playlist"
+msgstr "Playlist konnte nicht gespeichert werden"
+
+#: src/widgets/equalizer_dialog.py:27
+msgid "Equalizer"
+msgstr "Equalizer"
+
+#: src/widgets/equalizer_dialog.py:41
+msgid "The GStreamer equalizer plugin is not installed."
+msgstr "Das GStreamer-Equalizer-Plugin ist nicht installiert."
+
+#: src/widgets/equalizer_dialog.py:47
+msgid "Flat"
+msgstr "Neutral"
+
+#: src/widgets/equalizer_dialog.py:48
+msgid "Bass boost"
+msgstr "Bassverstärkung"
+
+#: src/widgets/equalizer_dialog.py:49
+msgid "Treble boost"
+msgstr "Höhenverstärkung"
+
+#: src/widgets/equalizer_dialog.py:50
+msgid "Rock"
+msgstr "Rock"
+
+#: src/widgets/equalizer_dialog.py:51
+msgid "Pop"
+msgstr "Pop"
+
+#: src/widgets/equalizer_dialog.py:52
+msgid "Electro"
+msgstr "Elektro"
+
+#: src/widgets/equalizer_dialog.py:53
+msgid "Vocal"
+msgstr "Gesang"
+
+#: src/widgets/equalizer_dialog.py:54
+msgid "Custom"
+msgstr "Persönlich"
+
+#: src/widgets/equalizer_dialog.py:57
+msgid "Preset"
+msgstr "Voreinstellung"
+
+#: src/widgets/equalizer_dialog.py:88
+msgid "Reset"
+msgstr "Zurücksetzen"
 
 #: src/widgets/upload_dialog.py:26
 msgid ""
@@ -877,58 +937,6 @@ msgid "Upload failed unexpectedly. See the application log for details."
 msgstr ""
 "Der Upload ist unerwartet fehlgeschlagen. Details stehen im "
 "Anwendungsprotokoll."
-
-#: src/widgets/equalizer_dialog.py
-msgid "_Equalizer"
-msgstr "_Equalizer"
-
-#: src/widgets/equalizer_dialog.py
-msgid "Equalizer"
-msgstr "Equalizer"
-
-#: src/widgets/equalizer_dialog.py
-msgid "The GStreamer equalizer plugin is not installed."
-msgstr "Das GStreamer-Equalizer-Plugin ist nicht installiert."
-
-#: src/widgets/equalizer_dialog.py
-msgid "Flat"
-msgstr "Neutral"
-
-#: src/widgets/equalizer_dialog.py
-msgid "Bass boost"
-msgstr "Bassverstärkung"
-
-#: src/widgets/equalizer_dialog.py
-msgid "Treble boost"
-msgstr "Höhenverstärkung"
-
-#: src/widgets/equalizer_dialog.py
-msgid "Rock"
-msgstr "Rock"
-
-#: src/widgets/equalizer_dialog.py
-msgid "Pop"
-msgstr "Pop"
-
-#: src/widgets/equalizer_dialog.py
-msgid "Electro"
-msgstr "Elektro"
-
-#: src/widgets/equalizer_dialog.py
-msgid "Vocal"
-msgstr "Gesang"
-
-#: src/widgets/equalizer_dialog.py
-msgid "Custom"
-msgstr "Persönlich"
-
-#: src/widgets/equalizer_dialog.py
-msgid "Preset"
-msgstr "Voreinstellung"
-
-#: src/widgets/equalizer_dialog.py
-msgid "Reset"
-msgstr "Zurücksetzen"
 
 #~ msgid "Search artists"
 #~ msgstr "Künstler durchsuchen"

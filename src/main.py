@@ -1,6 +1,7 @@
 # main.py
 #
 # Copyright 2024 Dean Birch
+# Copyright 2026 Timo Westphal <actionschnitzel@guideos.de>
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -98,9 +99,16 @@ class NextcloudmusicApplication(Adw.Application):
             application_name="ActionGrooveNC",
             application_icon="io.github.actionschnitzel.actiongroovenc",
             comments=_("Linux client for Nextcloud Music"),
-            developer_name="Dean Birch",
+            developer_name="Timo Westphal",
             version=self.version,
-            copyright="© Dean Birch\n\n" + _("This application comes with absolutely no warranty. See the GNU General Public Licence, version 3 or later for details."),
+            copyright=(
+                "© 2024 Dean Birch\n"
+                "© 2026 Timo Westphal\n\n"
+                + _(
+                    "This application comes with absolutely no warranty. "
+                    "See the GNU General Public Licence, version 3 or later for details."
+                )
+            ),
         )
         # Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
         about.set_translator_credits(_("translator-credits"))

@@ -28,7 +28,7 @@
                 {
                     "type": "git",
                     "url": "https://github.com/actionschnitzel/actiongroovenc.git",
-                    "tag": "0.6.5"
+                    "tag": "0.6.6"
                 }
             ],
             "config-opts": [

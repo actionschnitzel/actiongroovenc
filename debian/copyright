@@ -1,10 +1,13 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: ActionGrooveNC
-Upstream-Contact: Dean Birch
+Upstream-Contact: Timo Westphal <actionschnitzel@guideos.de>
 Source: https://github.com/actionschnitzel/actiongroovenc
+Comment: ActionGrooveNC is a fork of Dean Birch's NextGroove project.
+ Original project: https://gitlab.gnome.org/dean36963/nextgroove
 
 Files: *
 Copyright: 2024 Dean Birch
+           2026 Timo Westphal <actionschnitzel@guideos.de>
 License: GPL-3+
 
 Files: debian/*

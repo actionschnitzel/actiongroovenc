@@ -9,6 +9,10 @@
 
 This project is a fork of [NextGroove](https://gitlab.gnome.org/dean36963/nextgroove). Since the original project is no longer maintained, ActionGrooveNC aims to continue its development, improve the existing codebase, and introduce further enhancements.
 
+ActionGrooveNC is maintained and developed as a separate fork by Timo
+Westphal. NextGroove was created by Dean Birch; its original copyright and
+GPL-3.0-or-later licensing notices remain in the applicable source files.
+
 
 ![a](screenshots/screenshot_1.png "Screenshot of ActionGrooveNC")
 
