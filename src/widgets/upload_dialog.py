@@ -48,6 +48,16 @@ class UploadDialog(Adw.Dialog):
         self.upload_button.connect("clicked", self._start_upload)
         box.append(self.upload_button)
 
+        self.current_upload = Gtk.Label(label="")
+        self.current_upload.set_xalign(0)
+        self.current_upload.set_wrap(True)
+        box.append(self.current_upload)
+
+        self.upload_progress = Gtk.ProgressBar()
+        self.upload_progress.set_fraction(0)
+        self.upload_progress.set_show_text(False)
+        box.append(self.upload_progress)
+
         self.status = Gtk.Label(label="")
         self.status.set_xalign(0)
         self.status.set_wrap(True)
@@ -114,14 +124,21 @@ class UploadDialog(Adw.Dialog):
         self.upload_button.set_sensitive(False)
         self.set_can_close(False)
         self.details.get_buffer().set_text("")
+        self.current_upload.set_text(_("Preparing upload…"))
+        self.upload_progress.set_fraction(0)
         self.status.set_text(_("Finding the Nextcloud Music folder and uploading…"))
 
         def report(message):
             GLib.idle_add(self._append_detail, message)
 
+        def progress(path, sent, total, fraction):
+            GLib.idle_add(self._update_progress, path, sent, total, fraction)
+
         def worker():
             try:
-                uploaded, failed, scan_success = upload_to_music(server, username, auth, self.paths, report, settings_headers)
+                uploaded, failed, scan_success = upload_to_music(
+                    server, username, auth, self.paths, report, settings_headers, progress
+                )
                 GLib.idle_add(self._finished, uploaded, failed, scan_success)
             except Exception:
                 logging.exception("Unexpected upload failure")
@@ -134,17 +151,46 @@ class UploadDialog(Adw.Dialog):
         buffer.insert(buffer.get_end_iter(), message + "\n")
         return False
 
+    def _format_bytes(self, byte_count):
+        if byte_count < 1024:
+            return _("%(bytes)d B") % {"bytes": byte_count}
+        units = ("KB", "MB", "GB", "TB")
+        value = byte_count / 1024
+        unit = units[0]
+        for unit in units:
+            if value < 1024 or unit == units[-1]:
+                break
+            value /= 1024
+        return _("%(size).1f %(unit)s") % {"size": value, "unit": unit}
+
+    def _update_progress(self, path, sent, total, fraction):
+        if total:
+            text = _("Uploading: %(path)s (%(sent)s / %(total)s)") % {
+                "path": path,
+                "sent": self._format_bytes(sent),
+                "total": self._format_bytes(total),
+            }
+        else:
+            text = _("Uploading: %(path)s") % {"path": path}
+        self.current_upload.set_text(text)
+        self.upload_progress.set_fraction(max(0.0, min(1.0, fraction)))
+        return False
+
     def _finished(self, uploaded, failed, scan_success):
         if scan_success is False:
             message = _("Upload finished: %(uploaded)d uploaded, %(failed)d failed or skipped. Music scan failed; see details.")
         else:
             message = _("Upload finished: %(uploaded)d uploaded, %(failed)d failed or skipped.")
         self.status.set_text(message % {"uploaded": uploaded, "failed": failed})
+        self.current_upload.set_text(_("Upload finished"))
+        if uploaded:
+            self.upload_progress.set_fraction(1)
         self._enable_controls()
         return False
 
     def _unexpected_error(self):
         self.status.set_text(_("Upload failed unexpectedly. See the application log for details."))
+        self.current_upload.set_text(_("Upload stopped"))
         self._enable_controls()
         return False
 

@@ -1,3 +1,12 @@
+actiongroovenc (0.6.7) unstable; urgency=medium
+
+  * @DE: Show the current file, transferred size and a progress bar during
+    uploads.
+  * @DE: Add German translations for upload progress and credit Daniel
+    Eckstein as a German translator.
+
+ -- KTT73 <ktt73@guideos.de>  Fri, 18 Dec 2026 20:11:32 +0100
+
 actiongroovenc (0.6.6) unstable; urgency=medium
 
   * Update the displayed maintainer and developer identity to Timo Westphal.
