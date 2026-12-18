@@ -13,6 +13,11 @@ ActionGrooveNC is maintained and developed as a separate fork by Timo
 Westphal. NextGroove was created by Dean Birch; its original copyright and
 GPL-3.0-or-later licensing notices remain in the applicable source files.
 
+## Changes in 0.6.7
+
+- @DE: Show the current file, transferred size and a progress bar during uploads.
+- @DE: Add Daniel Eckstein to the German translator credits.
+
 
 ![a](screenshots/screenshot_1.png "Screenshot of ActionGrooveNC")
 
@@ -36,8 +41,9 @@ GPL-3.0-or-later licensing notices remain in the applicable source files.
 
 1. Log in to Nextcloud and select **Upload** from the main menu or press Ctrl+U.
 2. Choose individual local files or a local folder, then select **Start upload**.
-3. Check the upload and scan results in the dialog. After the scan, select
-   **Refresh** from the main menu or press Ctrl+R to update the collection.
+3. Follow the current file and overall upload progress in the dialog, then check
+   the upload and scan results. After the scan, select **Refresh** from the
+   main menu or press Ctrl+R to update the collection. <!-- @DE -->
 
 Uploads preserve the selected folder and its subfolders, including non-audio
 files such as cover art. Symbolic links are not uploaded. Before every upload,

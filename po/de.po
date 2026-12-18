@@ -572,7 +572,9 @@ msgstr ""
 #. Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
 #: src/main.py:114
 msgid "translator-credits"
-msgstr "Actionschnitzel"
+msgstr ""
+"Timo Westphal\n"
+"Daniel Eckstein (@DE)"
 
 #: src/main.py:126 src/widgets/upload_dialog.py:12
 msgid "Upload to Nextcloud"
@@ -894,6 +896,30 @@ msgstr "Keine Dateien ausgewählt"
 msgid "Start upload"
 msgstr "Upload starten"
 
+#: src/widgets/upload_dialog.py:127
+msgid "Preparing upload…"
+msgstr "Upload wird vorbereitet…"
+
+#: src/widgets/upload_dialog.py:168
+#, python-format
+msgid "Uploading: %(path)s (%(sent)s / %(total)s)"
+msgstr "Wird hochgeladen: %(path)s (%(sent)s / %(total)s)"
+
+#: src/widgets/upload_dialog.py:174
+#, python-format
+msgid "Uploading: %(path)s"
+msgstr "Wird hochgeladen: %(path)s"
+
+#: src/widgets/upload_dialog.py:156
+#, python-format
+msgid "%(bytes)d B"
+msgstr "%(bytes)d B"
+
+#: src/widgets/upload_dialog.py:163
+#, python-format
+msgid "%(size).1f %(unit)s"
+msgstr "%(size).1f %(unit)s"
+
 #: src/widgets/upload_dialog.py:86
 #, python-format
 msgid "File selection failed: %(reason)s"
@@ -937,6 +963,14 @@ msgid "Upload failed unexpectedly. See the application log for details."
 msgstr ""
 "Der Upload ist unerwartet fehlgeschlagen. Details stehen im "
 "Anwendungsprotokoll."
+
+#: src/widgets/upload_dialog.py:186
+msgid "Upload finished"
+msgstr "Upload abgeschlossen"
+
+#: src/widgets/upload_dialog.py:194
+msgid "Upload stopped"
+msgstr "Upload gestoppt"
 
 #~ msgid "Search artists"
 #~ msgstr "Künstler durchsuchen"
