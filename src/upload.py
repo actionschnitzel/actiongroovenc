@@ -10,13 +10,64 @@ class UploadError(Exception):
     pass
 
 
-def upload_to_music(server, username, auth, paths, report, settings_headers=None):
+class _ProgressReader:
+    def __init__(self, source, size, on_progress):
+        self._source = source
+        self._size = size
+        self._on_progress = on_progress
+        self._sent = 0
+        self._last_reported = 0
+
+    def __len__(self):
+        return self._size
+
+    def read(self, size=-1):
+        data = self._source.read(size)
+        if data:
+            self._sent += len(data)
+            if self._sent - self._last_reported >= 65536 or self._sent == self._size:
+                self._last_reported = self._sent
+                self._on_progress(self._sent)
+        return data
+
+
+def upload_to_music(server, username, auth, paths, report, settings_headers=None, progress=None):
     """Upload selected files and directories without replacing existing files."""
     root = f"{server.rstrip('/')}/remote.php/dav/files/{quote(username, safe='')}"
     api_base = f"{server.rstrip('/')}/index.php/apps/music/api"
     api_headers = dict(settings_headers or {})
     uploaded = 0
     failed = 0
+    completed_bytes = 0
+
+    def total_upload_size():
+        total = 0
+
+        def collect(local_path):
+            nonlocal total
+            if os.path.islink(local_path):
+                return
+            if os.path.isfile(local_path):
+                try:
+                    total += os.path.getsize(local_path)
+                except OSError:
+                    pass
+                return
+            if not os.path.isdir(local_path):
+                return
+            try:
+                with os.scandir(local_path) as entries:
+                    children = sorted((entry.path for entry in entries))
+            except OSError:
+                return
+            for child in children:
+                collect(child)
+
+        for path in paths:
+            collect(os.path.normpath(path))
+        return total
+
+    total_bytes = total_upload_size()
 
     def url(parts):
         return root + "/" + "/".join(quote(part, safe="") for part in parts)
@@ -132,15 +183,33 @@ def upload_to_music(server, username, auth, paths, report, settings_headers=None
             raise UploadError(_("HTTP status %(status)s") % {"status": response.status_code})
 
     def upload_file(local_path, parts):
-        nonlocal uploaded
+        nonlocal uploaded, completed_bytes
         try:
+            size = os.path.getsize(local_path)
+            remote_path = "/".join(parts)
+            report(_("Uploading: %(path)s") % {"path": remote_path})
+            if progress:
+                fraction = completed_bytes / total_bytes if total_bytes else 0
+                progress(remote_path, completed_bytes, total_bytes, fraction)
+
+            def update_progress(sent):
+                if progress:
+                    sent_bytes = completed_bytes + sent
+                    fraction = sent_bytes / total_bytes if total_bytes else 0
+                    progress(remote_path, sent_bytes, total_bytes, fraction)
+
             with open(local_path, "rb") as source:
-                response = request("PUT", parts, data=source, headers={"If-None-Match": "*"})
+                reader = _ProgressReader(source, size, update_progress)
+                response = request("PUT", parts, data=reader, headers={"If-None-Match": "*"})
             if response.status_code == 412:
                 raise UploadError(_("File already exists"))
             if response.status_code not in (200, 201, 204):
                 raise UploadError(_("HTTP status %(status)s") % {"status": response.status_code})
             uploaded += 1
+            completed_bytes += size
+            if progress:
+                fraction = completed_bytes / total_bytes if total_bytes else 1
+                progress(remote_path, completed_bytes, total_bytes, fraction)
             report(_("Uploaded: %(path)s") % {"path": "/".join(parts)})
         except (OSError, requests.RequestException, UploadError) as exc:
             error(local_path, str(exc))
